@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>surAIverse Title Generator 1.0 Beta</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Draggable titlebar region for frameless window -->
+  <div id="titlebar">
+    <img src="../profile/suri.jpg" alt="Profile" class="titlebar-avatar" />
+    <span class="titlebar-label">surAIverse Title Generator <span class="version-badge">1.0 Beta</span></span>
+    <input
+      type="text"
+      id="title-input"
+      placeholder="Enter your title..."
+      value="TITLE"
+      spellcheck="false"
+      autocomplete="off"
+    />
+  </div>
+
+  <!-- Main layout -->
+  <div id="app">
+    <!-- 3D Viewport -->
+    <div id="viewport"></div>
+
+    <!-- Sidebar -->
+    <div id="sidebar">
+      <div class="sidebar-section">
+        <label class="sidebar-label">Font</label>
+        <select id="font-select">
+          <option value="__default__">Helvetiker Bold</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="sidebar-label">Resolution</label>
+        <select id="resolution">
+          <option value="1920x1080">1080p (1920×1080)</option>
+          <option value="3840x2160">4K (3840×2160)</option>
+          <option value="7680x4320">8K (7680×4320)</option>
+        </select>
+      </div>
+
+      <div class="sidebar-section">
+        <label class="sidebar-label">Format</label>
+        <div class="toggle-group">
+          <button class="toggle-btn active" data-format="png">PNG</button>
+          <button class="toggle-btn" data-format="jpeg">JPEG</button>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <button id="export-btn" class="primary-btn">Export Image</button>
+        <button id="clipboard-btn" class="secondary-btn">Copy to Clipboard</button>
+      </div>
+
+      <!-- Magic Tuning Controls -->
+      <div id="magic-controls" class="magic-panel">
+        <div class="magic-panel-header">
+          <label class="sidebar-label">Magic Tuning</label>
+          <button id="magic-reset-btn" class="magic-reset" title="Reset to defaults">Reset</button>
+        </div>
+
+        <div class="slider-group">
+          <label>Particle Size <span id="val-size" class="slider-val">1.0</span></label>
+          <input type="range" id="magic-size" min="0.3" max="3.0" step="0.05" value="1.0" />
+        </div>
+
+        <div class="slider-group">
+          <label>Glow Strength <span id="val-bloom" class="slider-val">2.2</span></label>
+          <input type="range" id="magic-bloom" min="0.0" max="5.0" step="0.1" value="2.2" />
+        </div>
+
+        <div class="slider-group">
+          <label>Glow Threshold <span id="val-threshold" class="slider-val">0.15</span></label>
+          <input type="range" id="magic-threshold" min="0.0" max="1.0" step="0.05" value="0.15" />
+        </div>
+
+        <div class="slider-group">
+          <label>Gravity <span id="val-gravity" class="slider-val">4.0</span></label>
+          <input type="range" id="magic-gravity" min="0.5" max="12.0" step="0.25" value="4.0" />
+        </div>
+
+        <div class="slider-group">
+          <label>Spring (Reform) <span id="val-spring" class="slider-val">2.2</span></label>
+          <input type="range" id="magic-spring" min="0.5" max="8.0" step="0.1" value="2.2" />
+        </div>
+
+        <div class="slider-group">
+          <label>Hover Radius <span id="val-radius" class="slider-val">2.0</span></label>
+          <input type="range" id="magic-radius" min="0.5" max="5.0" step="0.1" value="2.0" />
+        </div>
+
+        <div class="slider-group">
+          <label>Hover Strength <span id="val-strength" class="slider-val">14.0</span></label>
+          <input type="range" id="magic-strength" min="2.0" max="30.0" step="0.5" value="14.0" />
+        </div>
+
+        <div class="slider-group">
+          <label>Bounce <span id="val-bounce" class="slider-val">0.35</span></label>
+          <input type="range" id="magic-bounce" min="0.0" max="0.9" step="0.05" value="0.35" />
+        </div>
+
+        <div class="slider-group">
+          <label>Damping <span id="val-damping" class="slider-val">0.94</span></label>
+          <input type="range" id="magic-damping" min="0.8" max="0.99" step="0.005" value="0.94" />
+        </div>
+
+        <div class="slider-group">
+          <label>Reform Delay <span id="val-reform" class="slider-val">1.5</span>s</label>
+          <input type="range" id="magic-reform" min="0.0" max="4.0" step="0.1" value="1.5" />
+        </div>
+
+        <div class="slider-group">
+          <button id="magic-reform-btn" class="secondary-btn" style="width:100%;padding:6px 0;font-size:11px;">Reform All Particles</button>
+        </div>
+
+        <div class="slider-group color-row">
+          <label>Sparkle Color</label>
+          <input type="color" id="magic-color1" value="#99bbff" />
+        </div>
+
+        <div class="slider-group color-row">
+          <label>Warm Color</label>
+          <input type="color" id="magic-color2" value="#ffbb33" />
+        </div>
+
+        <div class="slider-group color-row">
+          <label>Core Color</label>
+          <input type="color" id="magic-color3" value="#ffffff" />
+        </div>
+
+      </div>
+
+      <div class="sidebar-section">
+        <button id="reset-camera-btn" class="secondary-btn">Reset Camera</button>
+      </div>
+
+      <div class="sidebar-section" id="status-section">
+        <span id="fps-counter" class="status-text">60 FPS</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="export-overlay" class="hidden">
+    <div class="export-spinner"></div>
+    <span>Exporting...</span>
+  </div>
+
+  <script src="renderer.js" type="module"></script>
+</body>
+</html>

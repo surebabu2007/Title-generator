@@ -1,0 +1,18 @@
+{
+  "name": "suraiverse-title-generator",
+  "version": "1.0.0-beta",
+  "description": "surAIverse Title Generator — Cinematic 3D text with fire/ice themes, glow, particles, and smoke",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@electron-forge/cli": "^7.11.1",
+    "electron": "^40.2.1",
+    "three": "^0.182.0"
+  }
+}
